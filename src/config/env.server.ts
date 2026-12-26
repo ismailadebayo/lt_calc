@@ -1,0 +1,21 @@
+import { z } from "zod";
+
+const serverEnvSchema = z.object({
+  NEXT_PUBLIC_NISAB: z.coerce.number(),
+  NEXT_PUBLIC_NISAB_DATE: z.string(),
+  NEXT_PUBLIC_NISAB_SOURCE: z.string(),
+
+  NEXT_PUBLIC_HAJJ_BASIC_PRICE: z.coerce.number(),
+  NEXT_PUBLIC_HAJJ_INTERMEDIATE_PRICE: z.coerce.number(),
+  NEXT_PUBLIC_HAJJ_PREMIUM_PRICE: z.coerce.number(),
+});
+
+export const serverEnv = serverEnvSchema.parse({
+  NEXT_PUBLIC_NISAB: process.env.NEXT_PUBLIC_NISAB,
+  NEXT_PUBLIC_NISAB_DATE: process.env.NEXT_PUBLIC_NISAB_DATE,
+  NEXT_PUBLIC_NISAB_SOURCE: process.env.NEXT_PUBLIC_NISAB_SOURCE,
+
+  NEXT_PUBLIC_HAJJ_BASIC_PRICE: process.env.NEXT_PUBLIC_HAJJ_BASIC_PRICE,
+  NEXT_PUBLIC_HAJJ_INTERMEDIATE_PRICE: process.env.NEXT_PUBLIC_HAJJ_INTERMEDIATE_PRICE,
+  NEXT_PUBLIC_HAJJ_PREMIUM_PRICE: process.env.NEXT_PUBLIC_HAJJ_PREMIUM_PRICE,
+});
